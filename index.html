@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>A Little Mystery Parcel ✨</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -301,6 +301,11 @@
       transition: transform 0.35s ease;
     }
 
+    .envelope-box:focus-visible {
+      outline: 3px solid var(--accent-plum);
+      outline-offset: 4px;
+    }
+
     .envelope-box:hover {
       transform: translateY(-3px);
     }
@@ -441,12 +446,15 @@
     }
 
     .swatch-card {
+      width: 100%;
       background: #fffdfb;
       border: 1.5px solid var(--rose-gold-light);
       border-radius: 18px;
       padding: 14px 10px;
       text-align: center;
       cursor: pointer;
+      font-family: inherit;
+      color: inherit;
       transition: transform 0.18s ease, border-color 0.2s ease, box-shadow 0.2s ease;
     }
 
@@ -506,12 +514,14 @@
       justify-content: center;
       gap: 9px;
       margin: 14px 0 16px;
-      flex-wrap: nowrap;
+      flex-wrap: wrap;
     }
 
     .letter-block {
+      flex: 0 0 54px;
       width: 54px;
       height: 60px;
+      padding: 0;
       border-radius: 15px;
       background: linear-gradient(155deg, #ffffff 0%, #faeae5 100%);
       border: 2px solid var(--rose-gold);
@@ -523,8 +533,9 @@
       font-size: 1.85rem;
       font-weight: 700;
       color: var(--accent-plum);
-      cursor: grab;
+      cursor: pointer;
       user-select: none;
+      touch-action: manipulation;
       transition: transform 0.18s ease, box-shadow 0.2s ease, background 0.25s ease, border-color 0.25s ease;
     }
 
@@ -599,6 +610,7 @@
     }
 
     .bag-item {
+      width: 100%;
       background: #fffdfb;
       border: 1.5px solid var(--rose-gold-light);
       border-radius: 16px;
@@ -610,6 +622,8 @@
       font-weight: 700;
       font-size: 0.88rem;
       color: var(--ink);
+      font-family: inherit;
+      text-align: left;
       transition: transform 0.18s ease, border-color 0.2s ease, opacity 0.25s ease;
     }
 
@@ -853,6 +867,7 @@
       width: 100%;
       height: 100%;
       cursor: crosshair;
+      touch-action: none;
       transition: opacity 0.6s ease;
     }
 
@@ -944,6 +959,48 @@
       pointer-events: none;
       z-index: 99;
     }
+
+    button:focus-visible,
+    [role="button"]:focus-visible {
+      outline: 3px solid var(--accent-plum);
+      outline-offset: 3px;
+    }
+
+    @media (max-width: 380px) {
+      body {
+        padding: 12px 10px 28px;
+      }
+
+      .stage-card {
+        padding: 20px 14px;
+      }
+
+      .stage-title {
+        font-size: 1.65rem;
+      }
+
+      .blocks-row {
+        gap: 6px;
+      }
+
+      .letter-block {
+        flex-basis: 44px;
+        width: 44px;
+        height: 50px;
+        font-size: 1.55rem;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
   </style>
 </head>
 <body>
@@ -1010,41 +1067,26 @@
         <!-- Custom Cute SVG Unicorn -->
         <g id="unicornGroup" transform="translate(36, 54)">
           <g id="unicornBody" transform="translate(0, -16)">
-            <!-- Tail (blush & lavender) -->
-            <path d="M -13 0 Q -21 -4 -19 5 Q -16 8 -12 4" fill="#c7a9d8" stroke="#a783be" stroke-width="0.8" />
-            <path d="M -13 2 Q -19 3 -17 8" fill="none" stroke="#e89ca8" stroke-width="2" stroke-linecap="round" />
+            <path d="M -11 0 Q -23 -8 -20 2 Q -17 9 -10 6 Q -7 3 -11 0" fill="#c7a9d8" stroke="#a783be" stroke-width="1" />
+            <path d="M -17 1 Q -22 5 -16 8 M -12 2 Q -17 7 -12 9" fill="none" stroke="#e89ca8" stroke-width="1.8" stroke-linecap="round" />
 
-            <!-- Back Legs -->
             <g class="leg-back">
-              <line x1="-8" y1="6" x2="-10" y2="14" stroke="#ffffff" stroke-width="3.2" stroke-linecap="round" />
-              <line x1="-10" y1="13" x2="-10" y2="15" stroke="#c98a7c" stroke-width="3.2" stroke-linecap="round" />
+              <path d="M -8 5 L -9 14 M 0 6 L 0 14" fill="none" stroke="#ffffff" stroke-width="3.4" stroke-linecap="round" />
+              <path d="M -9 14 L -8 15 M 0 14 L 1 15" fill="none" stroke="#a6695c" stroke-width="3.4" stroke-linecap="round" />
             </g>
-
-            <!-- Front Legs -->
             <g class="leg-front">
-              <line x1="6" y1="6" x2="8" y2="14" stroke="#ffffff" stroke-width="3.2" stroke-linecap="round" />
-              <line x1="8" y1="13" x2="8" y2="15" stroke="#c98a7c" stroke-width="3.2" stroke-linecap="round" />
+              <path d="M 6 5 L 7 14 M 11 4 L 12 13" fill="none" stroke="#ffffff" stroke-width="3.4" stroke-linecap="round" />
+              <path d="M 7 14 L 8 15 M 12 13 L 13 14" fill="none" stroke="#a6695c" stroke-width="3.4" stroke-linecap="round" />
             </g>
 
-            <!-- Pearl-White Body -->
-            <ellipse cx="-1" cy="2" rx="12" ry="7.5" fill="#ffffff" stroke="#e3c6be" stroke-width="1.2" />
-
-            <!-- Neck & Head -->
-            <path d="M 6 -1 Q 11 -11 16 -9 Q 20 -7 18 -3 Q 15 0 9 1 Z" fill="#ffffff" stroke="#e3c6be" stroke-width="1.2" />
-
-            <!-- Mane (blush & lavender) -->
-            <path d="M 7 -8 Q 3 -6 5 -2 Q 1 -1 4 2" fill="none" stroke="#e89ca8" stroke-width="2.5" stroke-linecap="round" />
-            <path d="M 9 -10 Q 5 -8 7 -4" fill="none" stroke="#c7a9d8" stroke-width="2" stroke-linecap="round" />
-
-            <!-- Ear -->
-            <polygon points="9,-9 11,-14 13,-9" fill="#ffffff" stroke="#e3c6be" stroke-width="1" />
-
-            <!-- Rose-Gold Horn -->
-            <polygon points="13,-10 19,-18 16,-8" fill="#d49383" stroke="#a6695c" stroke-width="0.7" />
-
-            <!-- Eye & Cheek Blush -->
-            <circle cx="14.5" cy="-6.5" r="1.2" fill="#2b2427" />
-            <circle cx="15.5" cy="-4.3" r="1.5" fill="#f3b6c0" opacity="0.75" />
+            <ellipse cx="-1" cy="1" rx="13" ry="7.5" fill="#ffffff" stroke="#d8b8b0" stroke-width="1.2" />
+            <path d="M 5 -3 Q 10 -13 16 -12 Q 22 -11 23 -6 L 21 -3 Q 17 0 10 1 Z" fill="#ffffff" stroke="#d8b8b0" stroke-width="1.2" />
+            <path d="M 8 -8 Q 5 -5 8 -2 M 11 -11 Q 7 -10 9 -6 M 14 -12 Q 11 -11 12 -8" fill="none" stroke="#e89ca8" stroke-width="2.4" stroke-linecap="round" />
+            <path d="M 16 -11 L 17 -16 L 20 -11" fill="#ffffff" stroke="#d8b8b0" stroke-width="1" />
+            <path d="M 18 -13 L 22 -24 L 22 -12 Z" fill="#d49383" stroke="#a6695c" stroke-width="0.8" />
+            <circle cx="19" cy="-8" r="1.1" fill="#2b2427" />
+            <circle cx="22" cy="-5" r="0.8" fill="#c98a7c" />
+            <path d="M 10 -8 Q 7 -6 8 -3" fill="none" stroke="#c7a9d8" stroke-width="1.8" stroke-linecap="round" />
           </g>
         </g>
       </svg>
@@ -1099,30 +1141,30 @@
         </p>
 
         <div class="swatch-grid" id="swatchGrid">
-          <div class="swatch-card" data-color="pink">
+          <button class="swatch-card" type="button" data-color="pink">
             <svg width="54" height="62" viewBox="0 0 64 74">
               <path d="M22 8 L26 24 L14 66 Q32 72 50 66 L38 24 L42 8 L36 8 Q32 16 28 8 Z" fill="#f3b6c0" stroke="#c98a7c" stroke-width="1.5" />
             </svg>
             <span class="swatch-name">Blush Pink</span>
-          </div>
-          <div class="swatch-card" data-color="green">
+          </button>
+          <button class="swatch-card" type="button" data-color="green">
             <svg width="54" height="62" viewBox="0 0 64 74">
               <path d="M22 8 L26 24 L14 66 Q32 72 50 66 L38 24 L42 8 L36 8 Q32 16 28 8 Z" fill="#2f6f5b" stroke="#1e4a3c" stroke-width="1.5" />
             </svg>
             <span class="swatch-name">Emerald Green</span>
-          </div>
-          <div class="swatch-card" data-color="black">
+          </button>
+          <button class="swatch-card" type="button" data-color="black">
             <svg width="54" height="62" viewBox="0 0 64 74">
               <path d="M22 8 L26 24 L14 66 Q32 72 50 66 L38 24 L42 8 L36 8 Q32 16 28 8 Z" fill="#1f1c1e" stroke="#c98a7c" stroke-width="1.8" />
             </svg>
             <span class="swatch-name">Classic Black</span>
-          </div>
-          <div class="swatch-card" data-color="beige">
+          </button>
+          <button class="swatch-card" type="button" data-color="beige">
             <svg width="54" height="62" viewBox="0 0 64 74">
               <path d="M22 8 L26 24 L14 66 Q32 72 50 66 L38 24 L42 8 L36 8 Q32 16 28 8 Z" fill="#e5d2be" stroke="#bfa489" stroke-width="1.5" />
             </svg>
             <span class="swatch-name">Warm Beige</span>
-          </div>
+          </button>
         </div>
 
         <div class="feedback-msg" id="s1Feedback">Pick the shade that matches your favorite dress.</div>
@@ -1160,24 +1202,24 @@
         </div>
 
         <div class="handbag-grid" id="handbagGrid">
-          <div class="bag-item" data-beauty="true" data-icon="💋">
+          <button class="bag-item" type="button" data-beauty="true" data-icon="💋">
             <span class="item-icon">💋</span><span>Lipstick</span>
-          </div>
-          <div class="bag-item" data-beauty="false" data-nudge="Handy for emergencies, yes—but not a beauty staple! Try another.">
+          </button>
+          <button class="bag-item" type="button" data-beauty="false" data-nudge="Handy for emergencies, yes—but not a beauty staple! Try another.">
             <span class="item-icon">🧻</span><span>Tissue</span>
-          </div>
-          <div class="bag-item" data-beauty="true" data-icon="🧴">
+          </button>
+          <button class="bag-item" type="button" data-beauty="true" data-icon="🧴">
             <span class="item-icon">🧴</span><span>Sunscreen</span>
-          </div>
-          <div class="bag-item" data-beauty="false" data-nudge="Saves every bad hair day, true! Still not a cosmetic though.">
+          </button>
+          <button class="bag-item" type="button" data-beauty="false" data-nudge="Saves every bad hair day, true! Still not a cosmetic though.">
             <span class="item-icon">🎀</span><span>Small Hair Clutcher</span>
-          </div>
-          <div class="bag-item" data-beauty="false" data-nudge="100% essential for survival, 0% beauty product! 😄">
+          </button>
+          <button class="bag-item" type="button" data-beauty="false" data-nudge="100% essential for survival, 0% beauty product! 😄">
             <span class="item-icon">🔌</span><span>Mobile Charger</span>
-          </div>
-          <div class="bag-item" data-beauty="true" data-icon="✨">
+          </button>
+          <button class="bag-item" type="button" data-beauty="true" data-icon="✨">
             <span class="item-icon">✨</span><span>Lip Balm</span>
-          </div>
+          </button>
         </div>
 
         <div class="feedback-msg" id="s2Feedback">Pick 3 beauty essentials from your bag.</div>
@@ -1523,6 +1565,12 @@
     }
 
     document.getElementById('envelopeBox').addEventListener('click', openParcel);
+    document.getElementById('envelopeBox').addEventListener('keydown', (event) => {
+      if (event.key === 'Enter' || event.key === ' ') {
+        event.preventDefault();
+        openParcel();
+      }
+    });
     document.getElementById('openSealBtn').addEventListener('click', openParcel);
 
     /* ========================
@@ -1535,25 +1583,29 @@
       let dragSrcIdx = null;
       let solved = false;
 
-      function render() {
+      function render(focusIdx = null) {
         container.innerHTML = '';
         letters.forEach((ch, idx) => {
-          const tile = document.createElement('div');
+          const tile = document.createElement('button');
           tile.className = 'letter-block';
+          tile.type = 'button';
           if (selectedIdx === idx) tile.classList.add('selected');
           if (solved) tile.classList.add('solved');
           tile.textContent = ch;
           tile.draggable = !solved;
+          tile.disabled = solved;
+          tile.setAttribute('aria-label', `Letter ${ch}, position ${idx + 1}`);
+          tile.setAttribute('aria-pressed', String(selectedIdx === idx));
 
           tile.addEventListener('click', () => {
             if (solved) return;
             sfx.tap();
             if (selectedIdx === null) {
               selectedIdx = idx;
-              render();
+              render(idx);
             } else if (selectedIdx === idx) {
               selectedIdx = null;
-              render();
+              render(idx);
             } else {
               swap(selectedIdx, idx);
             }
@@ -1579,6 +1631,7 @@
 
           container.appendChild(tile);
         });
+        if (focusIdx !== null && !solved) container.children[focusIdx]?.focus();
       }
 
       function swap(i, j) {
@@ -1816,51 +1869,71 @@
     }
 
     /* Rose-Gold Scratch Canvas */
+    let scratchResizeObserver = null;
+
     function initScratchCanvas() {
       const canvas = document.getElementById('scratchCanvas');
       const wrapper = document.getElementById('scratchWrapper');
       const ctx = canvas.getContext('2d');
-      const w = wrapper.clientWidth;
-      const h = wrapper.clientHeight;
-      canvas.width = w;
-      canvas.height = h;
-
-      // Paint metallic rose-gold foil
-      const grad = ctx.createLinearGradient(0, 0, w, h);
-      grad.addColorStop(0, '#e8bfb3');
-      grad.addColorStop(0.35, '#c98a7c');
-      grad.addColorStop(0.65, '#f0cfc5');
-      grad.addColorStop(1, '#b57466');
-      ctx.fillStyle = grad;
-      ctx.fillRect(0, 0, w, h);
-
-      // Subtle shimmer speckles
-      for (let i = 0; i < 120; i++) {
-        ctx.fillStyle = `rgba(255,255,255,${Math.random() * 0.35})`;
-        ctx.beginPath();
-        ctx.arc(Math.random() * w, Math.random() * h, Math.random() * 2.2, 0, Math.PI * 2);
-        ctx.fill();
+      if (!ctx) {
+        console.error('Scratch card canvas is unavailable in this browser.');
+        return;
       }
-
-      // Foil Label
-      ctx.fillStyle = '#ffffff';
-      ctx.font = '700 20px "Cormorant Garamond", Georgia, serif';
-      ctx.textAlign = 'center';
-      ctx.fillText('✨ Scratch to Reveal ✨', w / 2, h / 2 - 4);
-      ctx.font = '600 12px "Quicksand", sans-serif';
-      ctx.fillStyle = 'rgba(255,255,255,0.9)';
-      ctx.fillText('Rub away the rose-gold foil', w / 2, h / 2 + 18);
 
       let drawing = false;
       let moveChecks = 0;
 
+      function resizeCanvas() {
+        const rect = canvas.getBoundingClientRect();
+        if (!rect.width || !rect.height) return;
+
+        const previous = document.createElement('canvas');
+        if (canvas.width && canvas.height) {
+          previous.width = canvas.width;
+          previous.height = canvas.height;
+          previous.getContext('2d').drawImage(canvas, 0, 0);
+        }
+
+        const pixelRatio = window.devicePixelRatio || 1;
+        const width = Math.round(rect.width * pixelRatio);
+        const height = Math.round(rect.height * pixelRatio);
+        canvas.width = width;
+        canvas.height = height;
+
+        if (previous.width && previous.height) {
+          ctx.drawImage(previous, 0, 0, width, height);
+          return;
+        }
+
+        const grad = ctx.createLinearGradient(0, 0, width, height);
+        grad.addColorStop(0, '#e8bfb3');
+        grad.addColorStop(0.35, '#c98a7c');
+        grad.addColorStop(0.65, '#f0cfc5');
+        grad.addColorStop(1, '#b57466');
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, width, height);
+
+        for (let i = 0; i < 120; i++) {
+          ctx.fillStyle = `rgba(255,255,255,${Math.random() * 0.35})`;
+          ctx.beginPath();
+          ctx.arc(Math.random() * width, Math.random() * height, Math.random() * 2.2 * pixelRatio, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        ctx.fillStyle = '#ffffff';
+        ctx.textAlign = 'center';
+        ctx.font = `700 ${20 * pixelRatio}px "Cormorant Garamond", Georgia, serif`;
+        ctx.fillText('✨ Scratch to Reveal ✨', width / 2, height / 2 - 4 * pixelRatio);
+        ctx.font = `600 ${12 * pixelRatio}px "Quicksand", sans-serif`;
+        ctx.fillStyle = 'rgba(255,255,255,0.9)';
+        ctx.fillText('Rub away the rose-gold foil', width / 2, height / 2 + 18 * pixelRatio);
+      }
+
       function getPos(e) {
         const rect = canvas.getBoundingClientRect();
-        const clientX = e.touches ? e.touches[0].clientX : e.clientX;
-        const clientY = e.touches ? e.touches[0].clientY : e.clientY;
         return {
-          x: ((clientX - rect.left) / rect.width) * canvas.width,
-          y: ((clientY - rect.top) / rect.height) * canvas.height
+          x: ((e.clientX - rect.left) / rect.width) * canvas.width,
+          y: ((e.clientY - rect.top) / rect.height) * canvas.height
         };
       }
 
@@ -1870,7 +1943,9 @@
         const pos = getPos(e);
         ctx.globalCompositeOperation = 'destination-out';
         ctx.beginPath();
-        ctx.arc(pos.x, pos.y, 24, 0, Math.PI * 2);
+        const rect = canvas.getBoundingClientRect();
+        const scale = Math.min(canvas.width / rect.width, canvas.height / rect.height);
+        ctx.arc(pos.x, pos.y, 24 * scale, 0, Math.PI * 2);
         ctx.fill();
 
         moveChecks++;
@@ -1878,9 +1953,9 @@
       }
 
       function checkScratchProgress() {
-        const data = ctx.getImageData(0, 0, w, h).data;
+        const data = ctx.getImageData(0, 0, canvas.width, canvas.height).data;
         let cleared = 0;
-        const step = 16; // sample every 4th pixel for speed
+        const step = 64; // sample every 16th pixel for speed
         for (let i = 3; i < data.length; i += step) {
           if (data[i] === 0) cleared++;
         }
@@ -1888,13 +1963,22 @@
         if (ratio > 0.42) completeReveal();
       }
 
-      canvas.addEventListener('mousedown', (e) => { drawing = true; scratch(e); });
-      canvas.addEventListener('mousemove', scratch);
-      window.addEventListener('mouseup', () => { drawing = false; });
+      resizeCanvas();
+      if (window.ResizeObserver) {
+        scratchResizeObserver = new ResizeObserver(resizeCanvas);
+        scratchResizeObserver.observe(wrapper);
+      } else {
+        window.addEventListener('resize', resizeCanvas);
+      }
 
-      canvas.addEventListener('touchstart', (e) => { drawing = true; scratch(e); }, { passive: false });
-      canvas.addEventListener('touchmove', scratch, { passive: false });
-      window.addEventListener('touchend', () => { drawing = false; });
+      canvas.addEventListener('pointerdown', (event) => {
+        drawing = true;
+        canvas.setPointerCapture(event.pointerId);
+        scratch(event);
+      });
+      canvas.addEventListener('pointermove', scratch);
+      canvas.addEventListener('pointerup', () => { drawing = false; });
+      canvas.addEventListener('pointercancel', () => { drawing = false; });
     }
 
     document.getElementById('instantRevealBtn').addEventListener('click', completeReveal);
