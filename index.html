@@ -1,0 +1,2004 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>A Little Mystery Parcel ✨</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-cream: #fdf7f5;
+      --bg-blush: #f9ebe8;
+      --card-bg: #ffffff;
+      --rose-gold: #c98a7c;
+      --rose-gold-dark: #a6695c;
+      --rose-gold-light: #edd3cb;
+      --ink: #2b2427;
+      --ink-muted: #6e5f64;
+      --accent-plum: #5d3748;
+      --lavender: #c7a9d8;
+      --success: #4a8b6c;
+      --error: #c75b68;
+      --shadow-soft: 0 14px 36px rgba(93, 55, 72, 0.10);
+      --shadow-tile: 0 6px 14px rgba(166, 105, 92, 0.18);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: 'Quicksand', -apple-system, BlinkMacSystemFont, sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 12% 10%, rgba(237, 211, 203, 0.55) 0%, transparent 42%),
+        radial-gradient(circle at 88% 85%, rgba(199, 169, 216, 0.28) 0%, transparent 45%),
+        linear-gradient(160deg, var(--bg-cream) 0%, var(--bg-blush) 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 16px 14px 40px;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, .serif {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      margin: 0;
+    }
+
+    .app-shell {
+      width: 100%;
+      max-width: 500px;
+      position: relative;
+      z-index: 2;
+    }
+
+    /* Header */
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+      padding: 0 4px;
+    }
+
+    .brand-tag {
+      font-size: 0.78rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--rose-gold-dark);
+      font-weight: 700;
+    }
+
+    .sound-btn {
+      background: rgba(255, 255, 255, 0.85);
+      border: 1px solid var(--rose-gold-light);
+      color: var(--accent-plum);
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: transform 0.15s ease, background 0.2s ease;
+    }
+
+    .sound-btn:active { transform: scale(0.95); }
+
+    /* Unicorn Pathway */
+    .pathway-card {
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(201, 138, 124, 0.35);
+      border-radius: 22px;
+      padding: 10px 10px 6px;
+      margin-bottom: 12px;
+      box-shadow: 0 8px 22px rgba(93, 55, 72, 0.06);
+      display: none;
+    }
+
+    .pathway-card.visible {
+      display: block;
+      animation: fadeSlideIn 0.5s ease;
+    }
+
+    .pathway-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+      overflow: visible;
+    }
+
+    .milestone-label {
+      font-family: 'Quicksand', sans-serif;
+      font-size: 9.5px;
+      font-weight: 700;
+      fill: var(--ink-muted);
+      text-anchor: middle;
+    }
+
+    .milestone-label.active {
+      fill: var(--rose-gold-dark);
+    }
+
+    .milestone-node {
+      transition: fill 0.4s ease, r 0.3s ease;
+    }
+
+    /* Unicorn animations */
+    #unicornBody {
+      transform-origin: 0px 0px;
+    }
+
+    .trotting #unicornBody {
+      animation: unicornBounce 0.32s ease-in-out infinite;
+    }
+
+    .trotting .leg-front {
+      transform-origin: 5px 5px;
+      animation: legSwingA 0.32s ease-in-out infinite;
+    }
+
+    .trotting .leg-back {
+      transform-origin: -8px 5px;
+      animation: legSwingB 0.32s ease-in-out infinite;
+    }
+
+    .prancing #unicornBody {
+      animation: unicornPrance 0.55s ease-in-out infinite;
+    }
+
+    @keyframes unicornBounce {
+      0%, 100% { transform: translateY(0) rotate(-2deg); }
+      50% { transform: translateY(-4.5px) rotate(3deg); }
+    }
+
+    @keyframes unicornPrance {
+      0%, 100% { transform: translateY(0) rotate(-4deg) scale(1.04); }
+      50% { transform: translateY(-7px) rotate(6deg) scale(1.08); }
+    }
+
+    @keyframes legSwingA {
+      0%, 100% { transform: rotate(-18deg); }
+      50% { transform: rotate(20deg); }
+    }
+
+    @keyframes legSwingB {
+      0%, 100% { transform: rotate(18deg); }
+      50% { transform: rotate(-18deg); }
+    }
+
+    .sparkle-star {
+      animation: sparkleFade 0.85s ease-out forwards;
+      transform-box: fill-box;
+      transform-origin: center;
+    }
+
+    @keyframes sparkleFade {
+      0% { opacity: 1; transform: scale(0.4) rotate(0deg); }
+      40% { opacity: 1; transform: scale(1.2) rotate(45deg); }
+      100% { opacity: 0; transform: scale(0.2) translateY(-8px) rotate(90deg); }
+    }
+
+    /* Clue Charms Bar */
+    .charms-bar {
+      display: none;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .charms-bar.visible {
+      display: grid;
+      animation: fadeSlideIn 0.5s ease;
+    }
+
+    .charm-pill {
+      background: rgba(255, 255, 255, 0.72);
+      border: 1.5px dashed var(--rose-gold-light);
+      border-radius: 14px;
+      padding: 8px 6px;
+      text-align: center;
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--ink-muted);
+      transition: all 0.35s ease;
+    }
+
+    .charm-pill.unlocked {
+      background: linear-gradient(135deg, #fff, #fdf1ed);
+      border: 1.5px solid var(--rose-gold);
+      color: var(--accent-plum);
+      box-shadow: 0 4px 12px rgba(201, 138, 124, 0.18);
+      transform: translateY(-1px);
+    }
+
+    .charm-pill span {
+      display: block;
+      font-size: 0.65rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--rose-gold-dark);
+      margin-bottom: 2px;
+    }
+
+    /* Main Card */
+    .stage-card {
+      background: var(--card-bg);
+      border: 1px solid rgba(201, 138, 124, 0.32);
+      border-radius: 26px;
+      padding: 24px 20px;
+      box-shadow: var(--shadow-soft);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .stage {
+      display: none;
+    }
+
+    .stage.active {
+      display: block;
+      animation: fadeSlideIn 0.45s ease;
+    }
+
+    @keyframes fadeSlideIn {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .stage-badge {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--rose-gold-dark);
+      background: var(--bg-blush);
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .stage-title {
+      font-size: 1.85rem;
+      line-height: 1.15;
+      color: var(--accent-plum);
+      margin-bottom: 8px;
+    }
+
+    .stage-subtitle {
+      font-size: 0.94rem;
+      line-height: 1.55;
+      color: var(--ink-muted);
+      margin: 0 0 18px;
+    }
+
+    /* Stage 0: Wax-Sealed Envelope */
+    .envelope-wrap {
+      text-align: center;
+      padding: 10px 4px 6px;
+    }
+
+    .envelope-box {
+      position: relative;
+      width: 260px;
+      height: 175px;
+      margin: 18px auto 22px;
+      background: linear-gradient(145deg, #fffaf8 0%, #f6e3dc 100%);
+      border: 1.5px solid var(--rose-gold-light);
+      border-radius: 16px;
+      box-shadow: 0 16px 32px rgba(93, 55, 72, 0.14);
+      cursor: pointer;
+      transition: transform 0.35s ease;
+    }
+
+    .envelope-box:hover {
+      transform: translateY(-3px);
+    }
+
+    .envelope-flap {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 92px;
+      background: linear-gradient(180deg, #f3dad1 0%, #faece7 100%);
+      clip-path: polygon(0 0, 100% 0, 50% 100%);
+      border-top-left-radius: 15px;
+      border-top-right-radius: 15px;
+      transform-origin: top center;
+      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+      z-index: 2;
+    }
+
+    .envelope-ribbon-h {
+      position: absolute;
+      top: 50%;
+      left: 0;
+      width: 100%;
+      height: 14px;
+      transform: translateY(-50%);
+      background: linear-gradient(90deg, #c98a7c, #e5b3a6, #c98a7c);
+      z-index: 3;
+      transition: opacity 0.4s ease, transform 0.5s ease;
+    }
+
+    .envelope-ribbon-v {
+      position: absolute;
+      top: 0;
+      left: 50%;
+      width: 14px;
+      height: 100%;
+      transform: translateX(-50%);
+      background: linear-gradient(180deg, #c98a7c, #e5b3a6, #c98a7c);
+      z-index: 3;
+      transition: opacity 0.4s ease, transform 0.5s ease;
+    }
+
+    .wax-seal {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 62px;
+      height: 62px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 32% 30%, #d96b78, #8c2d3f 78%);
+      box-shadow: 0 6px 16px rgba(140, 45, 63, 0.42), inset 0 2px 4px rgba(255, 255, 255, 0.35);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.55rem;
+      color: #fde8ec;
+      z-index: 4;
+      animation: sealPulse 2.2s ease-in-out infinite;
+      transition: transform 0.45s ease, opacity 0.45s ease;
+    }
+
+    @keyframes sealPulse {
+      0%, 100% { box-shadow: 0 6px 16px rgba(140, 45, 63, 0.38), 0 0 0 0 rgba(201, 138, 124, 0.5); }
+      50% { box-shadow: 0 8px 22px rgba(140, 45, 63, 0.48), 0 0 0 12px rgba(201, 138, 124, 0); }
+    }
+
+    .envelope-box.opened .wax-seal {
+      transform: translate(-50%, -50%) scale(1.45) rotate(18deg);
+      opacity: 0;
+    }
+
+    .envelope-box.opened .envelope-ribbon-h,
+    .envelope-box.opened .envelope-ribbon-v {
+      opacity: 0;
+      transform: scale(1.1);
+    }
+
+    .envelope-box.opened .envelope-flap {
+      transform: rotateX(180deg);
+    }
+
+    /* Buttons */
+    .btn-primary {
+      width: 100%;
+      padding: 14px 20px;
+      border: none;
+      border-radius: 16px;
+      background: linear-gradient(135deg, var(--rose-gold) 0%, var(--accent-plum) 100%);
+      color: #fff;
+      font-family: inherit;
+      font-size: 1rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(93, 55, 72, 0.22);
+      transition: transform 0.16s ease, box-shadow 0.2s ease, opacity 0.2s ease;
+    }
+
+    .btn-primary:active { transform: scale(0.98); }
+
+    .btn-secondary {
+      background: var(--bg-blush);
+      color: var(--accent-plum);
+      border: 1px solid var(--rose-gold-light);
+      border-radius: 14px;
+      padding: 10px 16px;
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.2s ease, transform 0.15s ease;
+    }
+
+    .btn-secondary:active { transform: scale(0.97); }
+
+    /* Feedback Toast */
+    .feedback-msg {
+      min-height: 24px;
+      margin: 12px 0 6px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      text-align: center;
+      color: var(--ink-muted);
+      transition: color 0.25s ease;
+    }
+
+    .feedback-msg.error { color: var(--error); }
+    .feedback-msg.success { color: var(--success); }
+
+    /* Stage 1: Dress Swatches */
+    .swatch-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-bottom: 8px;
+    }
+
+    .swatch-card {
+      background: #fffdfb;
+      border: 1.5px solid var(--rose-gold-light);
+      border-radius: 18px;
+      padding: 14px 10px;
+      text-align: center;
+      cursor: pointer;
+      transition: transform 0.18s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .swatch-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--rose-gold);
+    }
+
+    .swatch-card.wrong {
+      animation: shake 0.35s ease;
+      border-color: var(--error);
+      background: #fff5f6;
+    }
+
+    .swatch-card.correct {
+      border-color: var(--success);
+      background: #f2fbf6;
+      box-shadow: 0 6px 16px rgba(74, 139, 108, 0.18);
+    }
+
+    .swatch-name {
+      display: block;
+      margin-top: 8px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      color: var(--ink);
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-6px); }
+      75% { transform: translateX(6px); }
+    }
+
+    /* Block Alignment Puzzle */
+    .block-section {
+      display: none;
+      margin-top: 16px;
+      padding-top: 16px;
+      border-top: 1px dashed var(--rose-gold-light);
+      text-align: center;
+    }
+
+    .block-section.visible {
+      display: block;
+      animation: fadeSlideIn 0.45s ease;
+    }
+
+    .block-hint-text {
+      font-size: 0.86rem;
+      color: var(--ink-muted);
+      margin-bottom: 14px;
+    }
+
+    .blocks-row {
+      display: flex;
+      justify-content: center;
+      gap: 9px;
+      margin: 14px 0 16px;
+      flex-wrap: nowrap;
+    }
+
+    .letter-block {
+      width: 54px;
+      height: 60px;
+      border-radius: 15px;
+      background: linear-gradient(155deg, #ffffff 0%, #faeae5 100%);
+      border: 2px solid var(--rose-gold);
+      box-shadow: var(--shadow-tile);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.85rem;
+      font-weight: 700;
+      color: var(--accent-plum);
+      cursor: grab;
+      user-select: none;
+      transition: transform 0.18s ease, box-shadow 0.2s ease, background 0.25s ease, border-color 0.25s ease;
+    }
+
+    .letter-block.selected {
+      transform: translateY(-6px) scale(1.06);
+      border-color: var(--accent-plum);
+      background: linear-gradient(155deg, #fff5f2, #f3d5cc);
+      box-shadow: 0 10px 20px rgba(93, 55, 72, 0.24);
+    }
+
+    .letter-block.solved {
+      background: linear-gradient(145deg, var(--rose-gold) 0%, var(--accent-plum) 100%);
+      color: #fff;
+      border-color: var(--accent-plum);
+      cursor: default;
+      animation: popIn 0.4s ease;
+    }
+
+    @keyframes popIn {
+      0% { transform: scale(0.9); }
+      50% { transform: scale(1.1); }
+      100% { transform: scale(1); }
+    }
+
+    .puzzle-controls {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 6px;
+    }
+
+    /* Stage 2: Handbag Sorting */
+    .pouch-counter {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--bg-cream);
+      border: 1px solid var(--rose-gold-light);
+      border-radius: 16px;
+      padding: 10px 14px;
+      margin-bottom: 14px;
+    }
+
+    .pouch-slots {
+      display: flex;
+      gap: 8px;
+    }
+
+    .pouch-slot {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      border: 1.5px dashed var(--rose-gold);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+      background: #fff;
+      transition: all 0.3s ease;
+    }
+
+    .pouch-slot.filled {
+      border-style: solid;
+      background: #fdf1ed;
+      transform: scale(1.06);
+    }
+
+    .handbag-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    .bag-item {
+      background: #fffdfb;
+      border: 1.5px solid var(--rose-gold-light);
+      border-radius: 16px;
+      padding: 12px 10px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 0.88rem;
+      color: var(--ink);
+      transition: transform 0.18s ease, border-color 0.2s ease, opacity 0.25s ease;
+    }
+
+    .bag-item:hover {
+      transform: translateY(-2px);
+      border-color: var(--rose-gold);
+    }
+
+    .bag-item .item-icon {
+      font-size: 1.45rem;
+      flex-shrink: 0;
+    }
+
+    .bag-item.picked {
+      background: #f2fbf6;
+      border-color: var(--success);
+      color: var(--success);
+      pointer-events: none;
+    }
+
+    .bag-item.wrong {
+      animation: shake 0.35s ease;
+      border-color: var(--error);
+      background: #fff5f6;
+    }
+
+    /* Cosmetics Flip Reveal */
+    .flip-row {
+      display: flex;
+      justify-content: center;
+      gap: 5px;
+      margin: 14px 0 18px;
+      flex-wrap: wrap;
+    }
+
+    .flip-tile {
+      width: 38px;
+      height: 46px;
+      border-radius: 10px;
+      background: linear-gradient(145deg, var(--rose-gold), var(--accent-plum));
+      color: #fff;
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.45rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 5px 12px rgba(93, 55, 72, 0.2);
+      transform: rotateY(90deg);
+      opacity: 0;
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease;
+    }
+
+    .flip-tile.flipped {
+      transform: rotateY(0deg);
+      opacity: 1;
+    }
+
+    /* Stage 3: Riddle Options */
+    .riddle-box {
+      background: linear-gradient(145deg, #fff9f7, #f9ebe8);
+      border-left: 4px solid var(--rose-gold);
+      border-radius: 14px;
+      padding: 14px 16px;
+      margin-bottom: 16px;
+      font-style: italic;
+      font-size: 0.96rem;
+      line-height: 1.55;
+      color: var(--accent-plum);
+    }
+
+    .riddle-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    .riddle-opt {
+      background: #fff;
+      border: 1.5px solid var(--rose-gold-light);
+      border-radius: 16px;
+      padding: 14px 10px;
+      font-family: inherit;
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--ink);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: all 0.2s ease;
+    }
+
+    .riddle-opt:hover {
+      border-color: var(--rose-gold);
+      transform: translateY(-2px);
+    }
+
+    .riddle-opt.wrong {
+      animation: shake 0.35s ease;
+      border-color: var(--error);
+      background: #fff5f6;
+    }
+
+    .riddle-opt.correct {
+      border-color: var(--success);
+      background: #f2fbf6;
+      color: var(--success);
+    }
+
+    /* Stage 4: Final Deduction & Scratch Card */
+    .clue-summary {
+      display: grid;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    .clue-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--bg-cream);
+      border: 1px solid var(--rose-gold-light);
+      border-radius: 14px;
+      padding: 10px 14px;
+    }
+
+    .clue-row strong {
+      color: var(--accent-plum);
+      font-size: 0.95rem;
+      letter-spacing: 0.04em;
+    }
+
+    .clue-row small {
+      color: var(--ink-muted);
+      font-size: 0.8rem;
+      text-align: right;
+    }
+
+    .guess-form {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .guess-input {
+      flex: 1;
+      padding: 13px 14px;
+      border-radius: 14px;
+      border: 1.5px solid var(--rose-gold-light);
+      font-family: inherit;
+      font-size: 0.95rem;
+      color: var(--ink);
+      outline: none;
+      background: #fffdfb;
+    }
+
+    .guess-input:focus {
+      border-color: var(--rose-gold);
+      box-shadow: 0 0 0 3px rgba(201, 138, 124, 0.16);
+    }
+
+    .guess-submit {
+      padding: 0 18px;
+      border: none;
+      border-radius: 14px;
+      background: var(--accent-plum);
+      color: #fff;
+      font-family: inherit;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .reveal-link {
+      display: block;
+      margin: 6px auto 0;
+      background: none;
+      border: none;
+      color: var(--rose-gold-dark);
+      font-family: inherit;
+      font-size: 0.86rem;
+      font-weight: 700;
+      text-decoration: underline;
+      cursor: pointer;
+    }
+
+    /* Scratch Card */
+    .scratch-section {
+      display: none;
+      text-align: center;
+      margin-top: 8px;
+    }
+
+    .scratch-section.visible {
+      display: block;
+      animation: fadeSlideIn 0.5s ease;
+    }
+
+    .scratch-wrapper {
+      position: relative;
+      width: 100%;
+      max-width: 340px;
+      height: 220px;
+      margin: 14px auto;
+      border-radius: 22px;
+      overflow: hidden;
+      border: 2px solid var(--rose-gold);
+      box-shadow: 0 14px 30px rgba(93, 55, 72, 0.16);
+      background: linear-gradient(145deg, #fffdf9, #fbeee9);
+      user-select: none;
+      touch-action: none;
+    }
+
+    .scratch-underneath {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      text-align: center;
+    }
+
+    .eyeliner-title {
+      font-size: 1.9rem;
+      color: var(--accent-plum);
+      margin-top: 6px;
+    }
+
+    .eyeliner-note {
+      font-size: 0.86rem;
+      color: var(--ink-muted);
+      margin: 4px 0 0;
+    }
+
+    #scratchCanvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      cursor: crosshair;
+      transition: opacity 0.6s ease;
+    }
+
+    #scratchCanvas.cleared {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    /* Animated Winged Eyeliner Stroke */
+    .wing-stroke {
+      stroke-dasharray: 260;
+      stroke-dashoffset: 260;
+    }
+
+    .revealed .wing-stroke {
+      animation: drawWing 1.2s ease forwards;
+    }
+
+    @keyframes drawWing {
+      to { stroke-dashoffset: 0; }
+    }
+
+    /* Scorecard & Share */
+    .final-celebration {
+      display: none;
+      margin-top: 16px;
+    }
+
+    .final-celebration.visible {
+      display: block;
+      animation: fadeSlideIn 0.55s ease;
+    }
+
+    .scorecard {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin: 14px 0 16px;
+    }
+
+    .stat-box {
+      background: var(--bg-cream);
+      border: 1px solid var(--rose-gold-light);
+      border-radius: 14px;
+      padding: 10px 6px;
+      text-align: center;
+    }
+
+    .stat-val {
+      display: block;
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.45rem;
+      font-weight: 700;
+      color: var(--accent-plum);
+    }
+
+    .stat-lbl {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--ink-muted);
+      font-weight: 700;
+    }
+
+    .love-note {
+      font-size: 0.92rem;
+      line-height: 1.55;
+      color: var(--ink);
+      background: linear-gradient(145deg, #fff9f7, #f9ebe8);
+      border-radius: 16px;
+      padding: 14px;
+      margin-bottom: 16px;
+    }
+
+    .copy-toast {
+      font-size: 0.84rem;
+      color: var(--success);
+      font-weight: 700;
+      min-height: 20px;
+      margin-top: 8px;
+    }
+
+    /* Confetti Canvas */
+    #confettiCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 99;
+    }
+  </style>
+</head>
+<body>
+  <canvas id="confettiCanvas"></canvas>
+
+  <div class="app-shell">
+    <div class="top-bar">
+      <span class="brand-tag">✨ Mystery Parcel Quest</span>
+      <button class="sound-btn" id="soundToggle" type="button" aria-label="Toggle Sound">
+        🔊 Sound On
+      </button>
+    </div>
+
+    <!-- Animated Unicorn Journey Pathway -->
+    <div class="pathway-card" id="pathwayCard">
+      <svg class="pathway-svg" viewBox="0 0 360 88" aria-label="Unicorn Level Pathway">
+        <defs>
+          <linearGradient id="roseGoldGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="#e3b1a4" />
+            <stop offset="50%" stop-color="#c98a7c" />
+            <stop offset="100%" stop-color="#8c4f63" />
+          </linearGradient>
+        </defs>
+
+        <!-- Base Dotted Path -->
+        <path
+          id="basePath"
+          d="M 36 54 C 76 54, 92 34, 132 34 C 172 34, 188 54, 228 54 C 268 54, 284 34, 324 34"
+          fill="none"
+          stroke="#ebd5ce"
+          stroke-width="5"
+          stroke-linecap="round"
+          stroke-dasharray="2 9"
+        />
+
+        <!-- Filled Rose-Gold Progress Path -->
+        <path
+          id="progressPath"
+          d="M 36 54 C 76 54, 92 34, 132 34 C 172 34, 188 54, 228 54 C 268 54, 284 34, 324 34"
+          fill="none"
+          stroke="url(#roseGoldGrad)"
+          stroke-width="5"
+          stroke-linecap="round"
+        />
+
+        <!-- Sparkle Trail Layer -->
+        <g id="sparkleLayer"></g>
+
+        <!-- Milestone Nodes -->
+        <g id="milestones">
+          <circle class="milestone-node" id="node0" cx="36" cy="54" r="6" fill="#c98a7c" stroke="#fff" stroke-width="2" />
+          <text class="milestone-label active" id="lbl0" x="36" y="76">Lvl 1</text>
+
+          <circle class="milestone-node" id="node1" cx="132" cy="34" r="5.5" fill="#ebd5ce" stroke="#fff" stroke-width="2" />
+          <text class="milestone-label" id="lbl1" x="132" y="56">Lvl 2</text>
+
+          <circle class="milestone-node" id="node2" cx="228" cy="54" r="5.5" fill="#ebd5ce" stroke="#fff" stroke-width="2" />
+          <text class="milestone-label" id="lbl2" x="228" y="76">Lvl 3</text>
+
+          <circle class="milestone-node" id="node3" cx="324" cy="34" r="6.5" fill="#ebd5ce" stroke="#fff" stroke-width="2" />
+          <text class="milestone-label" id="lbl3" x="324" y="56">Gift! 🎁</text>
+        </g>
+
+        <!-- Custom Cute SVG Unicorn -->
+        <g id="unicornGroup" transform="translate(36, 54)">
+          <g id="unicornBody" transform="translate(0, -16)">
+            <!-- Tail (blush & lavender) -->
+            <path d="M -13 0 Q -21 -4 -19 5 Q -16 8 -12 4" fill="#c7a9d8" stroke="#a783be" stroke-width="0.8" />
+            <path d="M -13 2 Q -19 3 -17 8" fill="none" stroke="#e89ca8" stroke-width="2" stroke-linecap="round" />
+
+            <!-- Back Legs -->
+            <g class="leg-back">
+              <line x1="-8" y1="6" x2="-10" y2="14" stroke="#ffffff" stroke-width="3.2" stroke-linecap="round" />
+              <line x1="-10" y1="13" x2="-10" y2="15" stroke="#c98a7c" stroke-width="3.2" stroke-linecap="round" />
+            </g>
+
+            <!-- Front Legs -->
+            <g class="leg-front">
+              <line x1="6" y1="6" x2="8" y2="14" stroke="#ffffff" stroke-width="3.2" stroke-linecap="round" />
+              <line x1="8" y1="13" x2="8" y2="15" stroke="#c98a7c" stroke-width="3.2" stroke-linecap="round" />
+            </g>
+
+            <!-- Pearl-White Body -->
+            <ellipse cx="-1" cy="2" rx="12" ry="7.5" fill="#ffffff" stroke="#e3c6be" stroke-width="1.2" />
+
+            <!-- Neck & Head -->
+            <path d="M 6 -1 Q 11 -11 16 -9 Q 20 -7 18 -3 Q 15 0 9 1 Z" fill="#ffffff" stroke="#e3c6be" stroke-width="1.2" />
+
+            <!-- Mane (blush & lavender) -->
+            <path d="M 7 -8 Q 3 -6 5 -2 Q 1 -1 4 2" fill="none" stroke="#e89ca8" stroke-width="2.5" stroke-linecap="round" />
+            <path d="M 9 -10 Q 5 -8 7 -4" fill="none" stroke="#c7a9d8" stroke-width="2" stroke-linecap="round" />
+
+            <!-- Ear -->
+            <polygon points="9,-9 11,-14 13,-9" fill="#ffffff" stroke="#e3c6be" stroke-width="1" />
+
+            <!-- Rose-Gold Horn -->
+            <polygon points="13,-10 19,-18 16,-8" fill="#d49383" stroke="#a6695c" stroke-width="0.7" />
+
+            <!-- Eye & Cheek Blush -->
+            <circle cx="14.5" cy="-6.5" r="1.2" fill="#2b2427" />
+            <circle cx="15.5" cy="-4.3" r="1.5" fill="#f3b6c0" opacity="0.75" />
+          </g>
+        </g>
+      </svg>
+    </div>
+
+    <!-- Clue Charms -->
+    <div class="charms-bar" id="charmsBar">
+      <div class="charm-pill" id="charm1">
+        <span>Clue 1</span>
+        🔒 Locked
+      </div>
+      <div class="charm-pill" id="charm2">
+        <span>Clue 2</span>
+        🔒 Locked
+      </div>
+      <div class="charm-pill" id="charm3">
+        <span>Clue 3</span>
+        🔒 Locked
+      </div>
+    </div>
+
+    <!-- Main Stage Container -->
+    <main class="stage-card">
+      <!-- STAGE 0: Sealed Parcel -->
+      <section class="stage active" id="stage0">
+        <div class="envelope-wrap">
+          <span class="stage-badge">Sealed Just For You</span>
+          <h1 class="stage-title">A Little Mystery Parcel</h1>
+          <p class="stage-subtitle">
+            I ordered a tiny surprise for you—and since you're trying so hard to guess what it is, let's make it a 3-clue detective journey.
+          </p>
+
+          <div class="envelope-box" id="envelopeBox" role="button" tabindex="0" aria-label="Tap to break the wax seal">
+            <div class="envelope-flap"></div>
+            <div class="envelope-ribbon-h"></div>
+            <div class="envelope-ribbon-v"></div>
+            <div class="wax-seal">❤</div>
+          </div>
+
+          <button class="btn-primary" id="openSealBtn" type="button">
+            Tap to Break the Wax Seal ✨
+          </button>
+        </div>
+      </section>
+
+      <!-- STAGE 1: The Wardrobe Whisper (BLACK) -->
+      <section class="stage" id="stage1">
+        <span class="stage-badge">Level 1 • The Shade</span>
+        <h2 class="stage-title">The Wardrobe Whisper</h2>
+        <p class="stage-subtitle">
+          First, let's find the color of your gift. Think of the one dress shade you always fall in love with—classic, effortless, and undeniably you.
+        </p>
+
+        <div class="swatch-grid" id="swatchGrid">
+          <div class="swatch-card" data-color="pink">
+            <svg width="54" height="62" viewBox="0 0 64 74">
+              <path d="M22 8 L26 24 L14 66 Q32 72 50 66 L38 24 L42 8 L36 8 Q32 16 28 8 Z" fill="#f3b6c0" stroke="#c98a7c" stroke-width="1.5" />
+            </svg>
+            <span class="swatch-name">Blush Pink</span>
+          </div>
+          <div class="swatch-card" data-color="green">
+            <svg width="54" height="62" viewBox="0 0 64 74">
+              <path d="M22 8 L26 24 L14 66 Q32 72 50 66 L38 24 L42 8 L36 8 Q32 16 28 8 Z" fill="#2f6f5b" stroke="#1e4a3c" stroke-width="1.5" />
+            </svg>
+            <span class="swatch-name">Emerald Green</span>
+          </div>
+          <div class="swatch-card" data-color="black">
+            <svg width="54" height="62" viewBox="0 0 64 74">
+              <path d="M22 8 L26 24 L14 66 Q32 72 50 66 L38 24 L42 8 L36 8 Q32 16 28 8 Z" fill="#1f1c1e" stroke="#c98a7c" stroke-width="1.8" />
+            </svg>
+            <span class="swatch-name">Classic Black</span>
+          </div>
+          <div class="swatch-card" data-color="beige">
+            <svg width="54" height="62" viewBox="0 0 64 74">
+              <path d="M22 8 L26 24 L14 66 Q32 72 50 66 L38 24 L42 8 L36 8 Q32 16 28 8 Z" fill="#e5d2be" stroke="#bfa489" stroke-width="1.5" />
+            </svg>
+            <span class="swatch-name">Warm Beige</span>
+          </div>
+        </div>
+
+        <div class="feedback-msg" id="s1Feedback">Pick the shade that matches your favorite dress.</div>
+
+        <!-- Stage 1B: B-L-A-C-K Blocks -->
+        <div class="block-section" id="s1BlocksWrap">
+          <div class="block-hint-text">
+            Spot on! Now align the blocks to lock in <strong>Clue 1</strong> (tap two tiles to swap, or drag &amp; drop).
+          </div>
+          <div class="blocks-row" id="blackBlocks"></div>
+          <div class="puzzle-controls">
+            <button class="btn-secondary" id="s1HintBtn" type="button">💡 Need a Hint?</button>
+          </div>
+          <button class="btn-primary" id="toStage2Btn" type="button" style="display:none; margin-top:14px;">
+            Trotting to Level 2 →
+          </button>
+        </div>
+      </section>
+
+      <!-- STAGE 2: Peek Inside Your Handbag (COSMETICS) -->
+      <section class="stage" id="stage2">
+        <span class="stage-badge">Level 2 • The Category</span>
+        <h2 class="stage-title">Peek Inside Your Handbag</h2>
+        <p class="stage-subtitle">
+          We both know your handbags are a treasure trove! Tap the <strong>3 beauty essentials</strong> hiding among your everyday items to pack the vanity pouch.
+        </p>
+
+        <div class="pouch-counter">
+          <span style="font-size:0.86rem; font-weight:700; color:var(--accent-plum);">👜 Vanity Pouch</span>
+          <div class="pouch-slots">
+            <div class="pouch-slot" id="slot0">?</div>
+            <div class="pouch-slot" id="slot1">?</div>
+            <div class="pouch-slot" id="slot2">?</div>
+          </div>
+        </div>
+
+        <div class="handbag-grid" id="handbagGrid">
+          <div class="bag-item" data-beauty="true" data-icon="💋">
+            <span class="item-icon">💋</span><span>Lipstick</span>
+          </div>
+          <div class="bag-item" data-beauty="false" data-nudge="Handy for emergencies, yes—but not a beauty staple! Try another.">
+            <span class="item-icon">🧻</span><span>Tissue</span>
+          </div>
+          <div class="bag-item" data-beauty="true" data-icon="🧴">
+            <span class="item-icon">🧴</span><span>Sunscreen</span>
+          </div>
+          <div class="bag-item" data-beauty="false" data-nudge="Saves every bad hair day, true! Still not a cosmetic though.">
+            <span class="item-icon">🎀</span><span>Small Hair Clutcher</span>
+          </div>
+          <div class="bag-item" data-beauty="false" data-nudge="100% essential for survival, 0% beauty product! 😄">
+            <span class="item-icon">🔌</span><span>Mobile Charger</span>
+          </div>
+          <div class="bag-item" data-beauty="true" data-icon="✨">
+            <span class="item-icon">✨</span><span>Lip Balm</span>
+          </div>
+        </div>
+
+        <div class="feedback-msg" id="s2Feedback">Pick 3 beauty essentials from your bag.</div>
+
+        <div class="block-section" id="s2FlipWrap">
+          <div class="block-hint-text">Vanity pouch packed! Clue 2 unlocked:</div>
+          <div class="flip-row" id="cosmeticsFlipRow"></div>
+          <button class="btn-primary" id="toStage3Btn" type="button" style="display:none;">
+            Onward to Level 3 →
+          </button>
+        </div>
+      </section>
+
+      <!-- STAGE 3: The Secret Signature (EYE) -->
+      <section class="stage" id="stage3">
+        <span class="stage-badge">Level 3 • Where It Goes</span>
+        <h2 class="stage-title">The Secret Signature</h2>
+        <p class="stage-subtitle">
+          It pairs effortlessly with your favorite black dress and sits right beside your lipstick &amp; sunscreen. Decode where it belongs:
+        </p>
+
+        <div class="riddle-box">
+          “Borrowing a bird's sleek <strong>wing</strong>, a cat's playful <strong>flick</strong>, and a calligraphy pen's sharpest <strong>stroke</strong>—where does this little magic go?”
+        </div>
+
+        <div class="riddle-grid" id="riddleGrid">
+          <button class="riddle-opt" type="button" data-ans="lips">💄 Lips</button>
+          <button class="riddle-opt" type="button" data-ans="cheeks">🌸 Cheeks</button>
+          <button class="riddle-opt" type="button" data-ans="eyes">👁️ Eyes</button>
+          <button class="riddle-opt" type="button" data-ans="nails">💅 Nails</button>
+        </div>
+
+        <div class="feedback-msg" id="s3Feedback">Trust your intuition!</div>
+
+        <!-- Stage 3B: E-Y-E Blocks -->
+        <div class="block-section" id="s3BlocksWrap">
+          <div class="block-hint-text">
+            You nailed it! One quick alignment to seal <strong>Clue 3</strong>:
+          </div>
+          <div class="blocks-row" id="eyeBlocks"></div>
+          <button class="btn-primary" id="toStage4Btn" type="button" style="display:none; margin-top:10px;">
+            Unlock the Mystery Parcel 🎁
+          </button>
+        </div>
+      </section>
+
+      <!-- STAGE 4: Final Deduction & Scratch-Off Reveal -->
+      <section class="stage" id="stage4">
+        <span class="stage-badge">Final Reveal</span>
+        <h2 class="stage-title">Put the Clues Together</h2>
+        <p class="stage-subtitle" id="s4Subtitle">
+          All three clues are unlocked! Take your final guess before you scratch open the parcel.
+        </p>
+
+        <div class="clue-summary">
+          <div class="clue-row">
+            <strong>🖤 BLACK</strong>
+            <small>Like your favorite dress</small>
+          </div>
+          <div class="clue-row">
+            <strong>💄 COSMETICS</strong>
+            <small>Next to your lipstick &amp; sunscreen</small>
+          </div>
+          <div class="clue-row">
+            <strong>✨ EYE</strong>
+            <small>The wing &amp; flick finish</small>
+          </div>
+        </div>
+
+        <div id="guessBox">
+          <form class="guess-form" id="finalGuessForm">
+            <input
+              type="text"
+              class="guess-input"
+              id="guessInput"
+              placeholder="Type your guess..."
+              autocomplete="off"
+            />
+            <button class="guess-submit" type="submit">Guess</button>
+          </form>
+          <div class="feedback-msg" id="s4Feedback"></div>
+          <button class="reveal-link" id="skipToScratchBtn" type="button">
+            Can't wait? Just reveal it! ✨
+          </button>
+        </div>
+
+        <!-- Rose-Gold Scratch-Off Card -->
+        <div class="scratch-section" id="scratchSection">
+          <p class="block-hint-text" id="scratchPrompt">
+            Scratch the rose-gold foil with your finger or mouse to unveil your surprise!
+          </p>
+
+          <div class="scratch-wrapper" id="scratchWrapper">
+            <div class="scratch-underneath">
+              <!-- Animated Winged Eyeliner SVG -->
+              <svg width="170" height="72" viewBox="0 0 180 76" aria-hidden="true">
+                <!-- Soft eyelid curve -->
+                <path d="M 26 44 Q 82 14 134 40" fill="none" stroke="#e3c0b5" stroke-width="2" stroke-linecap="round" />
+                <!-- Bold winged eyeliner stroke -->
+                <path
+                  class="wing-stroke"
+                  d="M 24 46 Q 80 18 130 40 L 160 22 Q 146 42 128 45 Q 82 32 24 46 Z"
+                  fill="#1f1c1e"
+                  stroke="#1f1c1e"
+                  stroke-width="2"
+                  stroke-linejoin="round"
+                />
+                <!-- Tiny sparkles -->
+                <text x="158" y="18" font-size="14">✨</text>
+                <text x="12" y="34" font-size="11">✨</text>
+              </svg>
+              <h3 class="eyeliner-title">Winged Eyeliner</h3>
+              <p class="eyeliner-note">For your sharpest, prettiest flicks 🖤</p>
+            </div>
+            <canvas id="scratchCanvas"></canvas>
+          </div>
+
+          <button class="btn-secondary" id="instantRevealBtn" type="button" style="margin-top:4px;">
+            Instant Reveal ✨
+          </button>
+
+          <!-- Final Scorecard & WhatsApp Share -->
+          <div class="final-celebration" id="finalCelebration">
+            <div class="scorecard">
+              <div class="stat-box">
+                <span class="stat-val" id="statTime">0:00</span>
+                <span class="stat-lbl">Time</span>
+              </div>
+              <div class="stat-box">
+                <span class="stat-val" id="statTries">0</span>
+                <span class="stat-lbl">Wrong Tries</span>
+              </div>
+              <div class="stat-box">
+                <span class="stat-val" id="statHints">0</span>
+                <span class="stat-lbl">Hints</span>
+              </div>
+            </div>
+
+            <div class="love-note">
+              Your mystery parcel is on its way! Can't wait to see that sharp winged flick paired with your favorite black dress. 🖤✨
+            </div>
+
+            <button class="btn-primary" id="copyResultBtn" type="button">
+              Copy Result for WhatsApp 💬
+            </button>
+            <div class="copy-toast" id="copyToast"></div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    /* ========================
+       SOUND ENGINE (Web Audio)
+       ======================== */
+    let audioCtx = null;
+    let soundOn = true;
+
+    function initAudio() {
+      if (!audioCtx) {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (AudioContextClass) audioCtx = new AudioContextClass();
+      }
+      if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
+    }
+
+    function playTone(freq, duration = 0.14, type = 'sine', vol = 0.08, delay = 0) {
+      if (!soundOn) return;
+      initAudio();
+      if (!audioCtx) return;
+      const now = audioCtx.currentTime + delay;
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = type;
+      osc.frequency.setValueAtTime(freq, now);
+      gain.gain.setValueAtTime(0.001, now);
+      gain.gain.exponentialRampToValueAtTime(vol, now + 0.02);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + duration);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start(now);
+      osc.stop(now + duration + 0.02);
+    }
+
+    const sfx = {
+      tap: () => playTone(520, 0.08, 'sine', 0.05),
+      wrong: () => {
+        playTone(220, 0.14, 'triangle', 0.07, 0);
+        playTone(185, 0.18, 'triangle', 0.07, 0.1);
+      },
+      success: () => {
+        [523.25, 659.25, 783.99].forEach((f, i) => playTone(f, 0.18, 'sine', 0.07, i * 0.08));
+      },
+      unicorn: () => {
+        [587.33, 739.99, 880, 1174.66].forEach((f, i) => playTone(f, 0.22, 'sine', 0.05, i * 0.11));
+      },
+      fanfare: () => {
+        [523.25, 659.25, 783.99, 1046.5, 1318.5].forEach((f, i) => playTone(f, 0.28, 'sine', 0.08, i * 0.09));
+      }
+    };
+
+    const soundToggle = document.getElementById('soundToggle');
+    soundToggle.addEventListener('click', () => {
+      soundOn = !soundOn;
+      soundToggle.textContent = soundOn ? '🔊 Sound On' : '🔇 Sound Off';
+      if (soundOn) sfx.tap();
+    });
+
+    /* ========================
+       GAME STATE
+       ======================== */
+    const state = {
+      startTime: null,
+      endTime: null,
+      wrongTries: 0,
+      hintsUsed: 0,
+      currentNode: 0,
+      guessedCorrectly: false,
+      scratchedDone: false
+    };
+
+    function formatDuration(ms) {
+      const totalSec = Math.max(1, Math.floor(ms / 1000));
+      const m = Math.floor(totalSec / 60);
+      const s = totalSec % 60;
+      return `${m}:${s < 10 ? '0' : ''}${s}`;
+    }
+
+    /* ========================
+       UNICORN PATHWAY ENGINE
+       ======================== */
+    const progressPath = document.getElementById('progressPath');
+    const unicornGroup = document.getElementById('unicornGroup');
+    const sparkleLayer = document.getElementById('sparkleLayer');
+    const pathLen = progressPath.getTotalLength();
+    const nodeFractions = [0, 1 / 3, 2 / 3, 1];
+
+    // Initialize progress path hidden
+    progressPath.style.strokeDasharray = pathLen;
+    progressPath.style.strokeDashoffset = pathLen;
+
+    function spawnSparkle(x, y) {
+      const colors = ['#d49383', '#e89ca8', '#c7a9d8', '#f5d28c'];
+      const color = colors[Math.floor(Math.random() * colors.length)];
+      const star = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+      const ox = (Math.random() - 0.5) * 14;
+      const oy = (Math.random() - 0.5) * 14 - 8;
+      const sx = x + ox;
+      const sy = y + oy;
+      star.setAttribute('d', `M ${sx} ${sy - 4.5} L ${sx + 1.3} ${sy - 1.3} L ${sx + 4.5} ${sy} L ${sx + 1.3} ${sy + 1.3} L ${sx} ${sy + 4.5} L ${sx - 1.3} ${sy + 1.3} L ${sx - 4.5} ${sy} L ${sx - 1.3} ${sy - 1.3} Z`);
+      star.setAttribute('fill', color);
+      star.classList.add('sparkle-star');
+      sparkleLayer.appendChild(star);
+      setTimeout(() => star.remove(), 900);
+    }
+
+    function moveUnicornTo(targetIndex) {
+      const fromFrac = nodeFractions[state.currentNode];
+      const toFrac = nodeFractions[targetIndex];
+      const duration = 1350;
+      const startTs = performance.now();
+      let lastSparkle = 0;
+
+      unicornGroup.classList.add('trotting');
+      sfx.unicorn();
+
+      function step(now) {
+        const elapsed = now - startTs;
+        const rawT = Math.min(1, elapsed / duration);
+        // Smooth easeInOutCubic
+        const easeT = rawT < 0.5 ? 4 * rawT * rawT * rawT : 1 - Math.pow(-2 * rawT + 2, 3) / 2;
+        const currentFrac = fromFrac + (toFrac - fromFrac) * easeT;
+        const pt = progressPath.getPointAtLength(currentFrac * pathLen);
+
+        unicornGroup.setAttribute('transform', `translate(${pt.x.toFixed(1)}, ${pt.y.toFixed(1)})`);
+        progressPath.style.strokeDashoffset = (pathLen * (1 - currentFrac)).toFixed(1);
+
+        if (now - lastSparkle > 95) {
+          spawnSparkle(pt.x - 10, pt.y);
+          lastSparkle = now;
+        }
+
+        if (rawT < 1) {
+          requestAnimationFrame(step);
+        } else {
+          unicornGroup.classList.remove('trotting');
+          state.currentNode = targetIndex;
+          for (let i = 0; i <= targetIndex; i++) {
+            document.getElementById(`node${i}`).setAttribute('fill', '#c98a7c');
+            document.getElementById(`lbl${i}`).classList.add('active');
+          }
+          spawnSparkle(pt.x, pt.y - 6);
+          spawnSparkle(pt.x + 8, pt.y - 10);
+        }
+      }
+
+      requestAnimationFrame(step);
+    }
+
+    function unicornCelebrationPrance() {
+      unicornGroup.classList.add('prancing');
+      const pt = progressPath.getPointAtLength(pathLen);
+      let count = 0;
+      const interval = setInterval(() => {
+        spawnSparkle(pt.x + (Math.random() - 0.5) * 28, pt.y - 8);
+        count++;
+        if (count > 16) clearInterval(interval);
+      }, 150);
+    }
+
+    /* ========================
+       STAGE SWITCHING
+       ======================== */
+    function showStage(stageId) {
+      document.querySelectorAll('.stage').forEach(s => s.classList.remove('active'));
+      document.getElementById(stageId).classList.add('active');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function unlockCharm(num, label) {
+      const el = document.getElementById(`charm${num}`);
+      el.classList.add('unlocked');
+      el.innerHTML = `<span>Clue ${num}</span>✨ ${label}`;
+    }
+
+    /* ========================
+       STAGE 0: WAX SEAL
+       ======================== */
+    function openParcel() {
+      const env = document.getElementById('envelopeBox');
+      if (env.classList.contains('opened')) return;
+      initAudio();
+      sfx.success();
+      env.classList.add('opened');
+      state.startTime = Date.now();
+
+      setTimeout(() => {
+        document.getElementById('pathwayCard').classList.add('visible');
+        document.getElementById('charmsBar').classList.add('visible');
+        showStage('stage1');
+      }, 650);
+    }
+
+    document.getElementById('envelopeBox').addEventListener('click', openParcel);
+    document.getElementById('openSealBtn').addEventListener('click', openParcel);
+
+    /* ========================
+       REUSABLE BLOCK ALIGNMENT PUZZLE
+       ======================== */
+    function createBlockPuzzle({ containerId, targetWord, initialLetters, onSolved, hintBtnId }) {
+      const container = document.getElementById(containerId);
+      let letters = [...initialLetters];
+      let selectedIdx = null;
+      let dragSrcIdx = null;
+      let solved = false;
+
+      function render() {
+        container.innerHTML = '';
+        letters.forEach((ch, idx) => {
+          const tile = document.createElement('div');
+          tile.className = 'letter-block';
+          if (selectedIdx === idx) tile.classList.add('selected');
+          if (solved) tile.classList.add('solved');
+          tile.textContent = ch;
+          tile.draggable = !solved;
+
+          tile.addEventListener('click', () => {
+            if (solved) return;
+            sfx.tap();
+            if (selectedIdx === null) {
+              selectedIdx = idx;
+              render();
+            } else if (selectedIdx === idx) {
+              selectedIdx = null;
+              render();
+            } else {
+              swap(selectedIdx, idx);
+            }
+          });
+
+          tile.addEventListener('dragstart', (e) => {
+            if (solved) return;
+            dragSrcIdx = idx;
+            e.dataTransfer.effectAllowed = 'move';
+          });
+
+          tile.addEventListener('dragover', (e) => {
+            if (!solved) e.preventDefault();
+          });
+
+          tile.addEventListener('drop', (e) => {
+            e.preventDefault();
+            if (solved || dragSrcIdx === null || dragSrcIdx === idx) return;
+            sfx.tap();
+            swap(dragSrcIdx, idx);
+            dragSrcIdx = null;
+          });
+
+          container.appendChild(tile);
+        });
+      }
+
+      function swap(i, j) {
+        [letters[i], letters[j]] = [letters[j], letters[i]];
+        selectedIdx = null;
+        if (letters.join('') === targetWord) {
+          solved = true;
+          render();
+          sfx.success();
+          onSolved();
+        } else {
+          render();
+        }
+      }
+
+      if (hintBtnId) {
+        const hintBtn = document.getElementById(hintBtnId);
+        hintBtn.addEventListener('click', () => {
+          if (solved) return;
+          state.hintsUsed++;
+          sfx.tap();
+          // Find first misplaced letter and swap it into place
+          for (let i = 0; i < targetWord.length; i++) {
+            if (letters[i] !== targetWord[i]) {
+              const correctIdx = letters.findIndex((c, idx) => idx > i && c === targetWord[i]);
+              if (correctIdx !== -1) {
+                swap(i, correctIdx);
+                break;
+              }
+            }
+          }
+        });
+      }
+
+      render();
+    }
+
+    /* ========================
+       STAGE 1: DRESS SWATCHES + BLACK BLOCKS
+       ======================== */
+    let s1SwatchSolved = false;
+    const s1Feedback = document.getElementById('s1Feedback');
+
+    document.querySelectorAll('#swatchGrid .swatch-card').forEach(card => {
+      card.addEventListener('click', () => {
+        if (s1SwatchSolved) return;
+        const color = card.dataset.color;
+        if (color === 'black') {
+          s1SwatchSolved = true;
+          card.classList.add('correct');
+          sfx.success();
+          s1Feedback.textContent = '🖤 Classic Black! Always your signature look.';
+          s1Feedback.className = 'feedback-msg success';
+          document.getElementById('s1BlocksWrap').classList.add('visible');
+        } else {
+          state.wrongTries++;
+          sfx.wrong();
+          card.classList.remove('wrong');
+          void card.offsetWidth;
+          card.classList.add('wrong');
+          s1Feedback.textContent = 'Pretty shade, yes—but think of your #1 favorite dress color!';
+          s1Feedback.className = 'feedback-msg error';
+        }
+      });
+    });
+
+    createBlockPuzzle({
+      containerId: 'blackBlocks',
+      targetWord: 'BLACK',
+      initialLetters: ['K', 'A', 'B', 'C', 'L'],
+      hintBtnId: 's1HintBtn',
+      onSolved: () => {
+        unlockCharm(1, 'BLACK');
+        document.getElementById('s1HintBtn').style.display = 'none';
+        document.getElementById('toStage2Btn').style.display = 'block';
+      }
+    });
+
+    document.getElementById('toStage2Btn').addEventListener('click', () => {
+      showStage('stage2');
+      moveUnicornTo(1);
+    });
+
+    /* ========================
+       STAGE 2: HANDBAG SORTING + COSMETICS FLIP
+       ======================== */
+    let packedCount = 0;
+    const s2Feedback = document.getElementById('s2Feedback');
+
+    document.querySelectorAll('#handbagGrid .bag-item').forEach(item => {
+      item.addEventListener('click', () => {
+        if (item.classList.contains('picked') || packedCount >= 3) return;
+        const isBeauty = item.dataset.beauty === 'true';
+
+        if (isBeauty) {
+          sfx.tap();
+          item.classList.add('picked');
+          const slot = document.getElementById(`slot${packedCount}`);
+          slot.textContent = item.dataset.icon;
+          slot.classList.add('filled');
+          packedCount++;
+
+          if (packedCount < 3) {
+            s2Feedback.textContent = `Nice! ${3 - packedCount} more beauty essential${3 - packedCount === 1 ? '' : 's'} to find.`;
+            s2Feedback.className = 'feedback-msg success';
+          } else {
+            sfx.success();
+            s2Feedback.textContent = '✨ All 3 beauty essentials packed!';
+            s2Feedback.className = 'feedback-msg success';
+            revealCosmeticsFlip();
+          }
+        } else {
+          state.wrongTries++;
+          sfx.wrong();
+          item.classList.remove('wrong');
+          void item.offsetWidth;
+          item.classList.add('wrong');
+          s2Feedback.textContent = item.dataset.nudge;
+          s2Feedback.className = 'feedback-msg error';
+        }
+      });
+    });
+
+    function revealCosmeticsFlip() {
+      const wrap = document.getElementById('s2FlipWrap');
+      const row = document.getElementById('cosmeticsFlipRow');
+      wrap.classList.add('visible');
+      row.innerHTML = '';
+      const word = 'COSMETICS';
+
+      word.split('').forEach((ch, idx) => {
+        const tile = document.createElement('div');
+        tile.className = 'flip-tile';
+        tile.textContent = ch;
+        row.appendChild(tile);
+        setTimeout(() => {
+          tile.classList.add('flipped');
+          if (idx === word.length - 1) {
+            unlockCharm(2, 'COSMETICS');
+            document.getElementById('toStage3Btn').style.display = 'block';
+          }
+        }, 90 * (idx + 1));
+      });
+    }
+
+    document.getElementById('toStage3Btn').addEventListener('click', () => {
+      showStage('stage3');
+      moveUnicornTo(2);
+    });
+
+    /* ========================
+       STAGE 3: RIDDLE + EYE BLOCKS
+       ======================== */
+    let s3RiddleSolved = false;
+    const s3Feedback = document.getElementById('s3Feedback');
+    const riddleNudges = {
+      lips: 'Your handbag already has lipstick & lip balm covered! Think higher 😉',
+      cheeks: 'Blush is lovely, but it never needs a wing or a flick!',
+      nails: 'Fun guess, though calligraphy strokes belong somewhere much more expressive.'
+    };
+
+    document.querySelectorAll('#riddleGrid .riddle-opt').forEach(btn => {
+      btn.addEventListener('click', () => {
+        if (s3RiddleSolved) return;
+        const ans = btn.dataset.ans;
+        if (ans === 'eyes') {
+          s3RiddleSolved = true;
+          btn.classList.add('correct');
+          sfx.success();
+          s3Feedback.textContent = '✨ Eyes! The wing & flick gave it away.';
+          s3Feedback.className = 'feedback-msg success';
+          document.getElementById('s3BlocksWrap').classList.add('visible');
+        } else {
+          state.wrongTries++;
+          sfx.wrong();
+          btn.classList.remove('wrong');
+          void btn.offsetWidth;
+          btn.classList.add('wrong');
+          s3Feedback.textContent = riddleNudges[ans];
+          s3Feedback.className = 'feedback-msg error';
+        }
+      });
+    });
+
+    createBlockPuzzle({
+      containerId: 'eyeBlocks',
+      targetWord: 'EYE',
+      initialLetters: ['Y', 'E', 'E'],
+      onSolved: () => {
+        unlockCharm(3, 'EYE');
+        document.getElementById('toStage4Btn').style.display = 'block';
+      }
+    });
+
+    document.getElementById('toStage4Btn').addEventListener('click', () => {
+      showStage('stage4');
+      moveUnicornTo(3);
+    });
+
+    /* ========================
+       STAGE 4: FINAL GUESS & SCRATCH-OFF REVEAL
+       ======================== */
+    const s4Feedback = document.getElementById('s4Feedback');
+
+    document.getElementById('finalGuessForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const val = document.getElementById('guessInput').value.trim().toLowerCase();
+      if (!val) return;
+
+      const accepted = ['eyeliner', 'eye liner', 'winged', 'liner', 'kajal', 'liquid liner'];
+      if (accepted.some(word => val.includes(word))) {
+        state.guessedCorrectly = true;
+        sfx.success();
+        s4Feedback.textContent = '🎉 Bingo! You figured it out—now scratch to make it official!';
+        s4Feedback.className = 'feedback-msg success';
+        openScratchCard();
+      } else {
+        state.wrongTries++;
+        sfx.wrong();
+        s4Feedback.textContent = 'Ooh, so close! Think: Black + Cosmetics + Winged flick for your Eyes...';
+        s4Feedback.className = 'feedback-msg error';
+      }
+    });
+
+    document.getElementById('skipToScratchBtn').addEventListener('click', () => {
+      sfx.tap();
+      openScratchCard();
+    });
+
+    function openScratchCard() {
+      document.getElementById('guessBox').style.display = 'none';
+      document.getElementById('s4Subtitle').textContent = 'Your mystery parcel is ready to be unsealed!';
+      document.getElementById('scratchSection').classList.add('visible');
+      initScratchCanvas();
+    }
+
+    /* Rose-Gold Scratch Canvas */
+    function initScratchCanvas() {
+      const canvas = document.getElementById('scratchCanvas');
+      const wrapper = document.getElementById('scratchWrapper');
+      const ctx = canvas.getContext('2d');
+      const w = wrapper.clientWidth;
+      const h = wrapper.clientHeight;
+      canvas.width = w;
+      canvas.height = h;
+
+      // Paint metallic rose-gold foil
+      const grad = ctx.createLinearGradient(0, 0, w, h);
+      grad.addColorStop(0, '#e8bfb3');
+      grad.addColorStop(0.35, '#c98a7c');
+      grad.addColorStop(0.65, '#f0cfc5');
+      grad.addColorStop(1, '#b57466');
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, w, h);
+
+      // Subtle shimmer speckles
+      for (let i = 0; i < 120; i++) {
+        ctx.fillStyle = `rgba(255,255,255,${Math.random() * 0.35})`;
+        ctx.beginPath();
+        ctx.arc(Math.random() * w, Math.random() * h, Math.random() * 2.2, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      // Foil Label
+      ctx.fillStyle = '#ffffff';
+      ctx.font = '700 20px "Cormorant Garamond", Georgia, serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('✨ Scratch to Reveal ✨', w / 2, h / 2 - 4);
+      ctx.font = '600 12px "Quicksand", sans-serif';
+      ctx.fillStyle = 'rgba(255,255,255,0.9)';
+      ctx.fillText('Rub away the rose-gold foil', w / 2, h / 2 + 18);
+
+      let drawing = false;
+      let moveChecks = 0;
+
+      function getPos(e) {
+        const rect = canvas.getBoundingClientRect();
+        const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+        const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+        return {
+          x: ((clientX - rect.left) / rect.width) * canvas.width,
+          y: ((clientY - rect.top) / rect.height) * canvas.height
+        };
+      }
+
+      function scratch(e) {
+        if (!drawing || state.scratchedDone) return;
+        e.preventDefault();
+        const pos = getPos(e);
+        ctx.globalCompositeOperation = 'destination-out';
+        ctx.beginPath();
+        ctx.arc(pos.x, pos.y, 24, 0, Math.PI * 2);
+        ctx.fill();
+
+        moveChecks++;
+        if (moveChecks % 10 === 0) checkScratchProgress();
+      }
+
+      function checkScratchProgress() {
+        const data = ctx.getImageData(0, 0, w, h).data;
+        let cleared = 0;
+        const step = 16; // sample every 4th pixel for speed
+        for (let i = 3; i < data.length; i += step) {
+          if (data[i] === 0) cleared++;
+        }
+        const ratio = cleared / (data.length / step);
+        if (ratio > 0.42) completeReveal();
+      }
+
+      canvas.addEventListener('mousedown', (e) => { drawing = true; scratch(e); });
+      canvas.addEventListener('mousemove', scratch);
+      window.addEventListener('mouseup', () => { drawing = false; });
+
+      canvas.addEventListener('touchstart', (e) => { drawing = true; scratch(e); }, { passive: false });
+      canvas.addEventListener('touchmove', scratch, { passive: false });
+      window.addEventListener('touchend', () => { drawing = false; });
+    }
+
+    document.getElementById('instantRevealBtn').addEventListener('click', completeReveal);
+
+    function completeReveal() {
+      if (state.scratchedDone) return;
+      state.scratchedDone = true;
+      state.endTime = Date.now();
+
+      document.getElementById('scratchCanvas').classList.add('cleared');
+      document.getElementById('scratchWrapper').classList.add('revealed');
+      document.getElementById('instantRevealBtn').style.display = 'none';
+      document.getElementById('scratchPrompt').textContent = 'Surprise Unlocked! 🖤✨';
+
+      const elapsed = formatDuration(state.endTime - (state.startTime || state.endTime));
+      document.getElementById('statTime').textContent = elapsed;
+      document.getElementById('statTries').textContent = state.wrongTries;
+      document.getElementById('statHints').textContent = state.hintsUsed;
+      document.getElementById('finalCelebration').classList.add('visible');
+
+      sfx.fanfare();
+      unicornCelebrationPrance();
+      launchConfetti();
+    }
+
+    /* ========================
+       WHATSAPP SHARE COPY
+       ======================== */
+    document.getElementById('copyResultBtn').addEventListener('click', () => {
+      const elapsed = document.getElementById('statTime').textContent;
+      const msg =
+        `✨ Mystery Parcel Decoded! ✨\n` +
+        `🦄 Clues: BLACK • COSMETICS • EYE\n` +
+        `🎁 Secret Gift: Winged Eyeliner 🖤\n` +
+        `⏱️ Time: ${elapsed} | Wrong Tries: ${state.wrongTries} | Hints: ${state.hintsUsed}\n` +
+        `Can't wait for it to arrive! 💕`;
+
+      const toast = document.getElementById('copyToast');
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(msg).then(() => {
+          sfx.success();
+          toast.textContent = 'Copied! Paste it right into WhatsApp 💬';
+        }).catch(() => fallbackCopy(msg, toast));
+      } else {
+        fallbackCopy(msg, toast);
+      }
+    });
+
+    function fallbackCopy(text, toast) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      ta.remove();
+      sfx.success();
+      toast.textContent = 'Copied! Paste it right into WhatsApp 💬';
+    }
+
+    /* ========================
+       ROSE-GOLD CONFETTI
+       ======================== */
+    function launchConfetti() {
+      const canvas = document.getElementById('confettiCanvas');
+      const ctx = canvas.getContext('2d');
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+
+      const colors = ['#c98a7c', '#f3b6c0', '#5d3748', '#f5d28c', '#c7a9d8', '#1f1c1e'];
+      const pieces = Array.from({ length: 110 }, () => ({
+        x: Math.random() * canvas.width,
+        y: -20 - Math.random() * 140,
+        w: 6 + Math.random() * 6,
+        h: 4 + Math.random() * 6,
+        color: colors[Math.floor(Math.random() * colors.length)],
+        vx: (Math.random() - 0.5) * 3.5,
+        vy: 2.5 + Math.random() * 4,
+        rot: Math.random() * Math.PI * 2,
+        vrot: (Math.random() - 0.5) * 0.18
+      }));
+
+      let frames = 0;
+      function draw() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        pieces.forEach(p => {
+          p.x += p.vx;
+          p.y += p.vy;
+          p.rot += p.vrot;
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.rotate(p.rot);
+          ctx.fillStyle = p.color;
+          ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+          ctx.restore();
+        });
+        frames++;
+        if (frames < 210) {
+          requestAnimationFrame(draw);
+        } else {
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+        }
+      }
+      requestAnimationFrame(draw);
+    }
+  </script>
+</body>
+</html>
